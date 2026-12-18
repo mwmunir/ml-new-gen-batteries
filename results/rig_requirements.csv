@@ -1,0 +1,12 @@
+quantity,requirement,priority,evidence
+Capacity (current and time),random error per cycle: 0.2 % or less,must,"E2: ridge 11.1 → 12.2 %, linear extrapolation 9.7 → 11.4 % (with 0.5 %: 19 %)"
+Capacity (current and time),calibration difference between channels: 0.2 % or less,must,E2: the measured lifetime comes out 1.7 % too short (with 1 %: 9 %)
+Capacity (current and time),drift during the first 30 cycles: 0.1 % or less,must,E2: linear extrapolation 9.7 → 10.6 % (with 0.2 %: 13.0 %)
+Voltage,resolution: 5 mV or finer,must,"E2: new lithium batch 32 % with 5 mV, 42 % with 10 mV"
+Voltage,logging: at least 50 points per discharge,must,"E2: new lithium batch 33 % with 17 points, 38 % with 7 points"
+"Test settings (charging speed, temperature set point)",saved for every cycle,must,"E3, all 169 lithium cells: without the charging speed 20 → 29 % for new cells"
+Raw voltage and current curves,"stored for every cycle, not only one summary per cycle",must,"E3: without the voltage curve, new lithium batch 35 → 44 %"
+Stop reason and stop time,saved for every test,must,"Phase 3: with wrong lifetimes, ridge had 28.5 % error instead of 11.1 %"
+Channel number,saved for every test,must,needed to find and correct calibration errors (E2)
+Temperature,measured during every test,should,E3: leaving it out changes the error by at most 1 point. Essential if tests run at different temperatures (not in our data)
+Internal resistance,measured now and then,optional,E3: leaving it out changes the error by at most 0.6 points

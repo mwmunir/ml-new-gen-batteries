@@ -1,0 +1,14 @@
+# Python environment
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# Data: about 5 GB. README.md says where to download it.
+data/
+
+# Course material, not part of the solution
+ML Leactures/
+ml_desc_project.pdf
+
+# Personal draft
+email_to_professor.txt

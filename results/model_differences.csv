@@ -1,0 +1,14 @@
+dataset,test,ridge compared with,difference (points),95 % range from,95 % range to,verdict
+NA-ion,new cell,Mean value model,-25.446704078767134,-37.17320958421615,-15.325254703318267,ridge is better
+NA-ion,new cell,"SVR, linear kernel",0.803666778028786,-0.23171684214759428,1.833415097142332,no clear difference
+NA-ion,new cell,Random forest,-2.543174603779029,-5.724151633410017,0.63236839920948,no clear difference
+NA-ion,new cell,Linear extrapolation,1.359846239399964,-1.3846873818912067,3.8879610664865845,no clear difference
+NA-ion,new condition,Mean value model,-31.14114760938434,-43.90968358811435,-19.66734062403619,ridge is better
+NA-ion,new condition,"SVR, linear kernel",1.3879127360192633,0.02016018483444501,2.8911306722327934,other model is better
+NA-ion,new condition,Random forest,-9.273155439030772,-14.06318133535608,-4.6006640945873905,ridge is better
+MATR,new cell,Mean value model,-12.625989950086204,-17.743313697203128,-8.431343978572295,ridge is better
+MATR,new cell,"SVR, linear kernel",2.3076659274111435,1.244011228557472,3.390758029451067,other model is better
+MATR,new cell,Random forest,3.068118452250836,0.012286419940251155,5.918407921607492,other model is better
+MATR,new condition,Mean value model,-7.59860003753338,-13.80641052406751,-2.5515506612008956,ridge is better
+MATR,new condition,"SVR, linear kernel",2.8643877549803065,1.8719054410584675,3.883846860601724,other model is better
+MATR,new condition,Random forest,-2.159507346314051,-6.205578750804903,1.239925210283063,no clear difference

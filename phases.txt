@@ -1,0 +1,181 @@
+PROJECT PHASES
+ML concept for battery aging tests (Machine Learning, Winter 2026)
+Deadline: Monday 21.12.2026, 18:00 via Moodle
+
+[PDF] = required by the assignment
+[REC] = recommendation, not required by the assignment
+
+Final product [PDF]: a PDF concept report, max. 1500 words of pure text,
+about 10 pages. The notebooks only produce the evidence for it.
+How to run everything: see README.md.
+
+
+OVERVIEW
+----------------------------------------------------------------------
+Phase 0  Setup and open questions           DONE, except your 3 tasks
+Phase 1  Get and check the data             DONE (01_data.ipynb)
+Phase 2  Features and simple baselines      DONE (02_features.ipynb)
+Phase 3  Models and validation              DONE (03_models.ipynb)
+Phase 4  Experiments E1 and E4 + lab test   DONE, except the lab test
+Phase 5  Experiments E2 and E3              DONE (04_experiments.ipynb)
+Phase 6  Rig requirements and test rule     DONE (05_requirements.ipynb)
+Phase 7  Write the report                   YOU, Sat 19.12 - Sun 20.12
+Phase 8  Final check and upload             Mon 21.12 (by midday)
+
+Last full check (18.12.2026): all 5 notebooks ran from top to bottom
+without errors, both in .venv and in a new environment installed only
+from requirements.txt. All 22 result files and all 8 figures were
+identical in both runs.
+
+
+SIMPLE APPROACH (changed on 16.12.)
+----------------------------------------------------------------------
+Main model: ridge regression on 4 early features.
+Compared with: mean value model, linear extrapolation, random forest,
+and all other regression models of the course (03, section 7).
+The Bayesian model is no longer used. It can be named in the report
+as a possible upgrade once more tests exist.
+Names changed on 18.12.: "typical lifetime" is now "mean value model"
+(the name in the lecture), "straight line" is now "linear extrapolation".
+
+
+PHASE 0 - SETUP AND OPEN QUESTIONS
+----------------------------------------------------------------------
+ [x] AI log, assumption list, Python environment, requirements.txt
+ [x] requirements.txt tested in a new, empty environment (18.12.)
+ [x] README.md: how to run the project, what every file is for
+ [x] Email draft: email_to_professor.txt
+ [ ] YOU: send the email to the professor
+ [ ] YOU: confirm or change the assumptions (A1-A8)
+ [ ] YOU: add prompts from other AI tools to the log
+
+
+PHASE 1 - GET AND CHECK THE DATA                    01_data.ipynb
+----------------------------------------------------------------------
+Source: https://zenodo.org/records/19688272
+ [x] 64 sodium cells and 169 lithium cells loaded
+ [x] Lifetimes calculated from the raw data with one clear rule
+ [x] 30 sodium cells have a real, measured lifetime (62-251 cycles)
+Found:
+ - 3 published sodium lifetimes are wrong (recording stopped early)
+ - 2 published lithium lifetimes are wrong (one bad measurement)
+ - 5 short-lived sodium cells are missing in the published list
+
+
+PHASE 2 - FEATURES AND SIMPLE BASELINES             02_features.ipynb
+----------------------------------------------------------------------
+ [x] 4 features from the first 30 cycles: capacity now, fade speed,
+     change of the discharge curve, charging speed
+ [x] Baselines, average error:
+       mean value model       sodium 37 %   lithium 33 %
+       linear extrapolation   sodium 10 %   lithium not possible
+
+
+PHASE 3 - MODELS AND VALIDATION                     03_models.ipynb
+----------------------------------------------------------------------
+ [x] Average error           sodium            lithium
+                             cell / condition  cell / batch
+       mean value model      37 % / 43 %       33 % / 41 %
+       linear extrapolation  10 % / 10 %       not possible
+       ridge regression      11 % / 11 %       20 % / 34 %
+       random forest         14 % / 21 %       17 % / 36 %
+     cell = new cell, condition / batch = completely new test group
+ [x] Range for one prediction: sodium +/- 23 %, lithium +/- 42 %
+ [x] All regression models of the course compared (section 7).
+     Only linear SVR is slightly better (2-3 points on lithium).
+ [x] Bootstrap check of the differences (section 8):
+     ridge = linear extrapolation on sodium, ridge clearly better than
+     random forest for new sodium conditions.
+     Decision: keep ridge, check linear SVR again on the real data.
+Main message: on sodium, linear extrapolation is as good as ML. On
+lithium, ML is needed. How the new battery ages decides which one is
+right.
+Added by E2: with noisy sensors, ML is better on sodium too.
+
+
+PHASE 4 - EXPERIMENTS E1 AND E4 + LAB TEST          04_experiments.ipynb
+----------------------------------------------------------------------
+ [x] E1  Error vs. number of training cells
+         Sodium:   5 cells 15 %, 15 cells 12 %, 25 cells 11 %
+         Lithium:  5 cells 33 % (no better than guessing),
+                   20 cells 22 %, 30 cells 22 %, 150 cells 20 %
+         Answer: ML is reliable from about 15-20 tests on.
+ [x] E4  Does lithium data help to predict sodium?
+         25 sodium cells only: 11 %, plus 169 lithium cells: 23 %
+         Answer: no. Reuse the method, not the trained model.
+ [ ] YOU: lab test [PDF]. Run all 5 notebooks in GPU lab DC 1.07,
+     as early as possible, because access at the weekend may be
+     limited. README.md says how. Total run time about 15 minutes.
+
+
+PHASE 5 - EXPERIMENTS E2 AND E3                     04_experiments.ipynb
+----------------------------------------------------------------------
+ [x] E2  How accurate must the sensors be?
+         Random error 0.2 %, calibration 0.2 %, drift 0.1 %,
+         voltage resolution 5 mV, at least 50 points per discharge.
+         With worse sensors linear extrapolation fails, ridge does not:
+         random error of 1 %: linear extrapolation 45 %, ridge 15 %
+ [x] E3  Which measurements are essential?
+         Must: current, time, voltage, test settings (charging speed)
+         Recommended: temperature. Optional: resistance.
+Results are now frozen: no new experiments.
+
+
+PHASE 6 - RIG REQUIREMENTS AND TEST RULE           05_requirements.ipynb
+----------------------------------------------------------------------
+ [x] Requirement table, 11 rows, each with its evidence
+     (results/rig_requirements.csv)
+ [x] Plan B for a sensor list that arrives late or has fewer sensors
+ [x] Rule for replacing a test: only after 15 finished tests, only for
+     cells inside the training data, only if the 90 % range is within
+     the tolerance, every 5th replaced test runs to the end as a check
+ [x] Year one played through 200 times with the real cells:
+       sodium-like, tolerance +/- 30 %: 21 % less test effort,
+       the replaced tests are wrong by 12 % on average
+       lithium-like: needs 50 early cycles instead of 30
+ [x] Plan for year one (05, section 5)
+
+
+PHASE 7 - WRITE THE REPORT                          YOU
+----------------------------------------------------------------------
+Material that is ready:
+ - 8 figures in figures/, all tables in results/
+ - Requirement table and year-one plan (05_requirements.ipynb)
+ - Assumptions (assumptions.md), AI prompts (ai_log.md)
+ - Sources to cite: README.md, section "Sources" (read each one first)
+Order: figures and tables first, then the text.
+Suggested word budget [REC]
+   Summary for the manager                 120
+   Problem and assumptions                 200
+   Data                                    150
+   ML concept and reasons                  300
+   Results                                 330
+   Rig requirements                        200
+   Test rule and year-one plan             100
+   Limits                                   50
+   Total                                  1450  (limit: 1500)
+Format [PDF]
+ - Arial 11 pt, single line, one column, about 10 pages.
+ - Scientific citations. Cite only sources you have read.
+ - Appendix: table of all AI prompts and the tool used for each.
+Done when: the full draft is a PDF within the word limit.
+
+
+PHASE 8 - FINAL CHECK AND UPLOAD
+----------------------------------------------------------------------
+ [ ] Every use-case point from pages 3-4 of the PDF is addressed
+ [ ] Every design decision has a reason and, if possible, a number
+ [ ] All assumptions are documented
+ [ ] Sodium-ion is clearly described as a stand-in
+ [ ] Word count, font, spacing and page count are correct
+ [ ] Every figure and table is mentioned in the text
+ [ ] All references are real and complete
+ [ ] AI appendix is complete (tool, purpose, all prompts)
+ [x] All notebooks run from top to bottom without errors (18.12.)
+ [ ] Uploaded to Moodle, and the uploaded file opens correctly
+
+
+IF THE REPORT GETS TOO LONG
+----------------------------------------------------------------------
+Cut first:   details of the course model table, then E3.
+Never cut:   E1, E2, the rig requirement table, the AI appendix.
